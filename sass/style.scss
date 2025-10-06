@@ -1,0 +1,672 @@
+@use './variables'; 
+@use './mixins' as m; 
+
+// IMPORTAR FUENTES
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400&display=swap');
+
+
+//  ESTILOS BASE Y RESET
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: variables.$font-principal;
+    line-height: 1.7;
+    background-color: variables.$color-negro;
+    color: variables.$color-blanco; 
+}
+
+a {
+    color: variables.$color-naranja-principal;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: variables.$color-naranja-hover;
+    }
+}
+
+.container {
+    max-width: variables.$ancho-max-contenido;
+    margin: 0 auto;
+    padding: variables.$padding-base;
+}
+
+// ESTILOS DE BOTONES GLOBALES
+.btn-info, .btn-submit, .btn-primary, .btn-secondary, .btn-primary-small {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px; 
+    text-align: center;
+}
+
+// Botón primario por defecto (fondo naranja)
+.btn-info, .btn-submit {
+    background-color: variables.$color-naranja-principal; 
+    color: variables.$color-negro;
+    
+    &:hover { 
+        background-color: variables.$color-naranja-hover; 
+    }
+}
+
+// botones para la página principal y CTAs
+.btn-primary {
+    @extend .btn-info;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    margin: 10px; 
+}
+
+.btn-primary-small {
+    @extend .btn-info;
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: variables.$color-naranja-principal;
+    border: 2px solid variables.$color-naranja-principal;
+    margin: 10px;
+
+    &:hover {
+        background-color: variables.$color-naranja-principal;
+        color: variables.$color-negro;
+        border-color: variables.$color-naranja-principal; 
+    }
+}
+
+// ENCABEZADO Y NAVEGACIÓN PRINCIPAL
+.encabezado {
+    position: relative;
+    background-image: url('../images/pexels-pixabay-162625.jpg'); 
+    background-size: cover;
+    background-position: center;
+    color: variables.$color-dorado;
+    padding: 0; 
+    // Overlay oscuro para contraste
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4); 
+        z-index: 1;
+    }
+
+    &-content { 
+        display: flex;
+        height: 400px;
+        align-items: center; 
+        justify-content: flex-start;
+        position: relative; 
+        z-index: 2; 
+        padding: 0 variables.$padding-base;
+
+        .logo-link {
+            text-decoration: none;
+            color: inherit;
+        }
+    } 
+
+    .texto {
+        flex: 1 1 50%; 
+        z-index: 2; 
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+
+        h1 { 
+            font-size: 3rem;
+            margin-bottom: 0;
+            font-family: variables.$font-titulo;
+            color: variables.$color-dorado;
+        }
+    }
+
+    &-centro { 
+        flex: 1 1 50%; 
+    }
+}
+
+.main-nav-fixed {
+    position: fixed; 
+    top: 50%; 
+    right: 0; 
+    transform: translateY(-50%); 
+    width: 33.33vw; 
+    max-width: 400px; 
+    background-color: variables.$color-naranja-principal;
+    color: variables.$color-negro;
+    z-index: 1000;
+    min-height: 350px; 
+    border-left: 2px solid variables.$color-blanco;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.6);
+
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+
+    ul { 
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 0;
+        margin: 0;
+        width: 100%; 
+        text-align: center;
+    }
+
+    a { 
+        font-weight: bold;
+        color: variables.$color-negro;
+        text-decoration: none;
+        font-family: variables.$font-titulo;
+        font-size: 1.2rem;
+        padding: 10px 0; 
+        display: block;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        text-align: center;
+        
+        &:hover { 
+            color: variables.$color-blanco;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+    }
+}
+
+
+// SECTION (home)
+.hero-section {
+    @include m.box-center(50vh); // Mixin para centrar y definir altura mínima
+    background-color: variables.$color-negro; 
+    color: variables.$color-blanco;
+    padding: 60px variables.$padding-base;
+
+    .hero-tagline {
+        font-family: variables.$font-titulo;
+        font-size: 3rem;
+        color: variables.$color-naranja-principal;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        max-width: 900px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        max-width: 700px;
+    }
+}
+
+// CAJAS PRINCIPALES (iNDEX)
+// Contenedor Flexbox para las cajas de información
+.cajas {
+    display: flex;
+    flex-wrap: wrap; 
+    min-height: calc(100vh - 400px - 100px); 
+}
+// Estilos base de cada caja
+.caja {
+    padding: 2rem;
+    border: 2px solid variables.$color-blanco;
+    flex: 1 1 50%; // Las dos cajas restantes ocupan 50% cada una en desktop
+    @include m.box-center(350px); 
+
+    &-izquierda { 
+        background-color: variables.$color-negro;
+        color: variables.$color-naranja-principal;
+
+        p { 
+            font-size: 1.8rem;
+            font-weight: 900;
+            font-family: variables.$font-titulo;
+        }
+    }
+
+    
+    &-derecha { 
+        background-color: variables.$color-naranja-principal;
+        color: variables.$color-negro;
+        display: flex;
+    }
+}
+
+// ESTILOS DE PÁGINAS SECUNDARIAS
+// Encabezado simple para páginas internas
+.encabezado-simple {
+    background-color: variables.$color-gris-oscuro; 
+    color: variables.$color-blanco;
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 3px solid variables.$color-naranja-principal;
+
+    .header-content-simple {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .header-logo-link {
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.3s ease;
+        
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    .page-title {
+        font-family: variables.$font-titulo;
+        font-size: 2.5rem;
+        color: variables.$color-naranja-principal; 
+        margin-bottom: 0;
+    }
+}
+// Navegación simple para páginas internas
+.main-nav-simple {
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        padding: 0;
+        flex-wrap: wrap; 
+        justify-content: center; 
+    }
+
+    a {
+        color: variables.$color-blanco;
+        text-decoration: none;
+        font-weight: bold;
+        font-family: variables.$font-principal;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: variables.$color-naranja-principal;
+        }
+    }
+}
+
+.main-content-simple {
+    padding: 40px 0;
+    min-height: calc(100vh - 180px); 
+}
+// Contenedor general de contenido (cajas con fondo gris oscuro)
+.content-section {
+    background-color: variables.$color-gris-oscuro; 
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+
+    h2 {
+        font-family: variables.$font-titulo;
+        color: variables.$color-naranja-principal;
+        // Se elimina el margin-bottom para usar Bootstrap 'mb-4'
+        border-bottom: 2px solid #555;
+        padding-bottom: 10px;
+    }
+
+    h3 {
+        font-family: variables.$font-titulo;
+        color: variables.$color-dorado;
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        line-height: 1.8;
+    }
+    
+    .lead-paragraph {
+        font-size: 1.2rem;
+        font-style: italic;
+        color: variables.$color-blanco;
+        margin-bottom: 30px;
+    }
+}
+
+// PROYECTOS Y SERVICIOS GRID
+.proyectos-grid, .servicios-container {
+    display: grid;
+    // Adaptación a columnas que van de 300px hasta 1fr (responsivo automático)
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.proyecto-card-link { 
+    text-decoration: none;
+    color: inherit;
+}
+// Estilo de las tarjetas de contenido
+.proyecto-card, .servicio-card {
+    background-color: variables.$color-negro;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; 
+    flex-direction: column;
+    
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+    
+    img {
+        width: 100%;
+        height: 220px; 
+        object-fit: cover;
+    }
+    
+    .card-content {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1; // Permite que el contenido se estire y use todo el espacio
+    }
+    
+    h3 {
+        font-family: variables.$font-titulo;
+        color: variables.$color-naranja-principal;
+        padding: 0;
+        margin-bottom: 10px;
+    }
+    
+    .project-meta {
+        font-size: 0.9rem;
+        color: variables.$color-dorado;
+        margin-bottom: 15px;
+    }
+    
+    p {
+        padding: 0;
+        margin-bottom: 15px;
+        flex-grow: 1; 
+    }
+}
+
+// SOBRE NOSOTROS - MISION, VISION Y VALORES
+.mision-vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+
+    .mision-card, .vision-card {
+        padding: 25px;
+        border: 1px solid #444;
+        border-radius: 8px;
+        background-color: variables.$color-gris-oscuro;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+        h3 {
+            color: variables.$color-naranja-principal;
+            border-bottom: 1px solid #555;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+    }
+}
+
+.values-list {
+    list-style: none;
+    padding-left: 0;
+    
+    li {
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+        font-size: 1.1rem;
+
+        &::before {
+            content: "\2713"; 
+            color: variables.$color-naranja-principal;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+        }
+    }
+}
+
+// CTA SECCIONES (Sobre Nosotros y Proyectos)
+.cta-about, .cta-proyectos { 
+    @include m.box-center(auto);
+    background-color: variables.$color-gris-oscuro;
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 40px;
+    border-left: 5px solid variables.$color-naranja-principal;
+    
+    h3 {
+        font-size: 1.6rem;
+        font-family: variables.$font-titulo;
+        color: variables.$color-blanco;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+}
+
+
+// CONTACTO Y FORMULARIO
+.contact-info {
+    h2 {
+        border: none;
+    }
+    .contact-details-list {
+        list-style: none;
+        padding: 0;
+        li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // Dos columnas en desktop
+    gap: 20px;
+    background-color: #3a3a3a;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+// Campos que deben ocupar todo el ancho
+    .form-group:nth-child(5), 
+    .form-group:nth-child(6),
+    .form-group:last-child {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: variables.$color-naranja-principal;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select, 
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #555;
+        border-radius: 4px;
+        background-color: #444;
+        color: variables.$color-blanco;
+        font-family: variables.$font-principal;
+        font-size: 1rem;
+    }
+}
+
+.map-placeholder {
+    background-color: #444;
+    height: 350px; 
+    @include m.box-center(350px);
+    color: #bbb;
+    border-radius: 4px;
+    overflow: hidden;
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+}
+
+
+// FOOTER
+.site-footer-simple {
+    background-color: variables.$color-gris-oscuro;
+    color: #bbb;
+    text-align: center;
+    padding: 20px 0; 
+    border-top: 3px solid variables.$color-naranja-principal;
+
+    .footer-content-split {
+        display: flex;
+        flex-wrap: wrap; 
+        justify-content: space-around;
+        gap: 20px;
+        
+    }
+    
+    p {
+        margin: 5px 0;
+    }
+
+    a {
+        color: #bbb;
+        text-decoration: none;
+        
+        &:hover {
+            color: variables.$color-naranja-principal; 
+        }
+    }
+}
+
+
+// MEDIA QUERIES
+// Estilos para pantallas medianas (Desktop a Tablet)
+@include m.desktop-to-tablet { 
+    .encabezado {
+        height: auto;
+        
+        &-content {
+            height: 300px;
+            padding: 0 40px; 
+        }
+        
+        .texto h1 {
+            font-size: 2.5rem;
+        }
+    }
+
+    .main-nav-fixed {
+         // La navegación fija lateral se convierte en un menú superior centrado.
+        position: static;
+        transform: none; 
+        width: 100%; 
+        max-width: none; 
+        min-height: auto;
+        border-left: none;
+        box-shadow: none;
+        margin-top: 0; 
+        padding: 10px 0; 
+        
+        ul {
+            flex-direction: row; 
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 100%; 
+        }
+        
+        a {
+            font-size: 1rem;
+            padding: 5px 10px;
+            border-bottom: none;
+            border-radius: 4px; 
+        }
+    }
+    
+    .hero-section {
+        .hero-tagline {
+            font-size: 2rem;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+    }
+    
+    .caja-derecha {
+        display: flex;
+    }
+    
+    // La sección de cajas se ajusta para mostrar solo dos (50% cada una)
+    .caja-izquierda,
+    .caja-derecha {
+        flex: 1 1 50%; 
+        min-height: 250px;
+    }
+}
+// Estilos para pantallas pequeñas (Mobile y Tablet Pequeña)
+@include m.mobile-tablet { 
+    .container {
+        padding: 15px;
+    }
+     // Las cajas de Home ocupan todo el ancho (100%)
+    .caja-izquierda,
+    .caja-derecha {
+        flex: 1 1 100%; 
+    }
+    
+    .hero-section {
+        padding: 40px 15px;
+        .hero-tagline {
+            font-size: 1.8rem;
+        }
+    }
+      // Grids se convierten en una sola columna
+    .servicios-container, .proyectos-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .main-nav-fixed {
+        ul {
+            flex-direction: column; 
+        }
+    }
+    // El formulario de contacto se convierte en una sola columna
+    .contact-form {
+        grid-template-columns: 1fr; 
+    }
+    // El footer se apila
+    .footer-content-split {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
